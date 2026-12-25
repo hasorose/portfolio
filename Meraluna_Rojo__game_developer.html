@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>Meraluna Rojo, game developer</title>
+    <meta name="claude:search"
+        content="Portfolio of Meraluna Rojo, a game developer. A scrolling sky-to-ocean page with skills, sample game projects, and an about section with a replaceable photo.">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Rubik:wght@400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light;
+            --card: #fdf6ea;
+            --ink: #23384f;
+            --or: #e8620c;
+            --gold: #ffd04a
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font: 15px/1.6 Rubik, sans-serif;
+            color: #fff;
+            background: linear-gradient(#35a9e8 0, #1583b4 25%, #10597f 55%, #14314f 100%)
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Baloo 2', sans-serif;
+            line-height: 1.2
+        }
+
+        h2 {
+            font-size: 2.4rem;
+            text-align: center;
+            margin: 56px 0 16px
+        }
+
+        .hero {
+            min-height: 92vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background: url(images/background.jpg) center bottom/cover
+        }
+
+        .glass {
+            background: #163a5cd9;
+            border: 1px solid #fff3;
+            border-radius: 20px;
+            padding: 22px
+        }
+
+        .hero .glass {
+            text-align: center;
+            max-width: 460px
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            color: var(--gold)
+        }
+
+        a.b,
+        button {
+            display: inline-block;
+            font: 600 14px Rubik, sans-serif;
+            border: 0;
+            border-radius: 99px;
+            padding: 9px 18px;
+            margin: 6px 3px;
+            background: var(--or);
+            color: #fff;
+            text-decoration: none;
+            cursor: pointer
+        }
+
+        main {
+            max-width: 920px;
+            margin: auto;
+            padding: 0 16px 60px
+        }
+
+        section .glass {
+            margin-bottom: 20px
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .yr {
+            color: var(--gold);
+            font: 800 1.6rem 'Baloo 2'
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 12px;
+            margin-top: 12px
+        }
+
+        .p {
+            padding: 6px;
+            margin: 0;
+            border-radius: 14px;
+            background: #ffffff1c;
+            text-align: left
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            border-radius: 10px
+        }
+
+        .pop {
+            margin: auto;
+            width: min(760px, 94vw);
+            border: 0;
+            border-radius: 20px;
+            padding: 18px;
+            background: var(--card);
+            color: var(--ink)
+        }
+
+        .pop::backdrop {
+            background: #000a
+        }
+
+        .pop h3 {
+            color: var(--or)
+        }
+
+        .about {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            align-items: center
+        }
+
+        .about div {
+            flex: 1;
+            min-width: 250px
+        }
+
+        nav {
+            position: fixed;
+            left: 14px;
+            top: 35%;
+            display: grid;
+            gap: 12px
+        }
+
+        nav a {
+            color: #fff;
+            font-weight: 600;
+            font-size: 12px;
+            text-decoration: none;
+            border-left: 3px solid var(--gold);
+            padding-left: 8px
+        }
+
+        @media(max-width:1180px) {
+            nav {
+                display: none
+            }
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(#5cc4f0, #bdeafa)
+        }
+
+        .bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%
+        }
+
+        .hero .glass {
+            position: relative;
+            margin-bottom: 12vh
+        }
+
+        .w1 {
+            animation: w 5s linear infinite
+        }
+
+        .w2 {
+            animation: w 7s linear infinite reverse
+        }
+
+        @keyframes w {
+            to {
+                transform: translateX(200px)
+            }
+        }
+
+        .cl {
+            animation: c linear infinite
+        }
+
+        @keyframes c {
+            from {
+                transform: translateX(-150px)
+            }
+
+            to {
+                transform: translateX(1350px)
+            }
+        }
+
+        .fish {
+            animation: c 18s linear infinite
+        }
+
+        .sway {
+            animation: s 4s ease-in-out infinite alternate
+        }
+
+        @keyframes s {
+            from {
+                transform: rotate(-2deg)
+            }
+
+            to {
+                transform: rotate(3deg)
+            }
+        }
+
+        .ic {
+            display: inline-block;
+            width: 44px;
+            height: 44px;
+            padding: 10px;
+            margin: 4px;
+            border-radius: 50%;
+            background: #23384f
+        }
+
+        .ic svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: #fff;
+            stroke-width: 1.8
+        }
+
+        .sk p {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            background: #fff;
+            color: var(--ink);
+            border-radius: 10px;
+            padding: 6px 10px;
+            margin-top: 8px;
+            font-size: 13px
+        }
+
+        .tag {
+            display: inline-block;
+            background: #fff;
+            color: var(--ink);
+            border-radius: 99px;
+            padding: 1px 10px;
+            margin: 3px;
+            font-size: 12px
+        }
+
+        .pop .tag {
+            border: 1px solid #e8c98a
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            .bg * {
+                animation: none !important
+            }
+        }
+        .pop {
+            max-height: 92vh;
+            overflow: auto
+        }
+
+        .shots {
+            display: grid;
+            gap: 8px;
+            margin: 8px 0
+        }
+
+        .slot {
+            display: block;
+            position: relative;
+            aspect-ratio: 2/1;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #9cc9e6;
+            color: #14314f
+        }
+
+        /* Shows the expected filename until that image exists */
+        .slot::before {
+            content: attr(data-file);
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            padding: 8px;
+            text-align: center;
+            font-size: 12px;
+            overflow-wrap: anywhere
+        }
+
+        .slot img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .slot.big {
+            aspect-ratio: 16/9
+        }
+
+        .slot.big img {
+            object-fit: contain
+        }
+
+        .slot.ph {
+            width: 200px;
+            height: 250px;
+            aspect-ratio: auto;
+            border: 5px solid #fff;
+            transform: rotate(-3deg)
+        }
+
+        .p .nm {
+            display: block;
+            padding: 6px
+        }
+
+      .shots {
+            grid-template-columns: minmax(0, 1fr); /* stops the column growing past the popup */
+        }
+
+        .pop video {
+            display: block;
+            width: 100%;          /* fit the popup's width */
+            height: auto;         /* keep the proportions */
+            max-height: 60vh;     /* leave room for the text below */
+            object-fit: contain;  /* no cropping or stretching */
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav><a href="#top">Home</a><a href="#skills">Skills</a><a href="#work">Work</a><a
+            href="#about">About</a></nav>
+    <header class="hero" id="top"><svg class="bg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice"
+            aria-hidden="true">
+            <g class="cl" style="animation-duration:60s" fill="#fff" opacity=".85">
+                <ellipse cy="80" rx="80" ry="24" />
+                <circle cx="10" cy="64" r="32" />
+            </g>
+            <g class="cl" style="animation-duration:95s" fill="#fff" opacity=".85">
+                <ellipse cy="170" rx="80" ry="24" />
+                <circle cx="10" cy="154" r="32" />
+            </g>
+            <path class="w1" fill="#2bb8e0"
+                d="M-200 360q50-22 100 0t100 0q50-22 100 0t100 0q50-22 100 0t100 0q50-22 100 0t100 0q50-22 100 0t100 0q50-22 100 0t100 0q50-22 100 0t100 0q50-22 100 0t100 0q50-22 100 0t100 0V600H-200z" />
+            <g transform="translate(140,330) scale(1,1)">
+                <ellipse cy="150" rx="190" ry="45" fill="#f6c453" />
+                <g class="sway">
+                    <path d="M-12 140Q-30 20 20-90L40-84Q5 30 18 140z" fill="#a8632c" />
+                    <g fill="#3fae3a" transform="translate(30,-90)">
+                        <path d="M0 0Q-70-60-140 10Q-70-10 0 0z" />
+                        <path d="M0 0Q70-60 140 10Q70-10 0 0z" />
+                        <path d="M0 0Q-60-10-90 80Q-30 20 0 0z" />
+                        <path d="M0 0Q60-10 90 80Q30 20 0 0z" />
+                        <path d="M0 0Q-10-70 60-100Q20-50 0 0z" />
+                        <circle cy="8" r="13" fill="#8a4b1f" />
+                    </g>
+                </g>
+            </g>
+            <g transform="translate(1060,330) scale(-1,1)">
+                <ellipse cy="150" rx="190" ry="45" fill="#f6c453" />
+                <g class="sway">
+                    <path d="M-12 140Q-30 20 20-90L40-84Q5 30 18 140z" fill="#a8632c" />
+                    <g fill="#3fae3a" transform="translate(30,-90)">
+                        <path d="M0 0Q-70-60-140 10Q-70-10 0 0z" />
+                        <path d="M0 0Q70-60 140 10Q70-10 0 0z" />
+                        <path d="M0 0Q-60-10-90 80Q-30 20 0 0z" />
+                        <path d="M0 0Q60-10 90 80Q30 20 0 0z" />
+                        <path d="M0 0Q-10-70 60-100Q20-50 0 0z" />
+                        <circle cy="8" r="13" fill="#8a4b1f" />
+                    </g>
+                </g>
+            </g>
+            <path class="w2" fill="#35d0e6"
+                d="M-200 470q50-22 100 0t100 0q50-22 100 0t100 0q50-22 100 0t100 0q50-22 100 0t100 0q50-22 100 0t100 0q50-22 100 0t100 0q50-22 100 0t100 0q50-22 100 0t100 0q50-22 100 0t100 0V600H-200z" />
+            <g class="fish" fill="#ff8a1f">
+                <path d="M0 535q30-25 60 0q-30 25-60 0l-20-15v30z" />
+            </g>
+            <path class="w1" fill="#1583b4"
+                d="M-200 560q50-22 100 0t100 0q50-22 100 0t100 0q50-22 100 0t100 0q50-22 100 0t100 0q50-22 100 0t100 0q50-22 100 0t100 0q50-22 100 0t100 0q50-22 100 0t100 0q50-22 100 0t100 0V600H-200z" />
+        </svg>
+        <div class="glass">
+            <h1>Meraluna Rojo</h1>
+            <h3>Game Developer</h3>
+            <p>Game developer building across HTML5, Roblox, mobile and VR, with 3D modeling.</p><a class="ic"
+                href="mailto:callmeMeraluna@gmail.com" aria-label="Email callmeMeraluna@gmail.com"
+                title="Email callmeMeraluna@gmail.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24">
+                    <path d="M3 6h18v12H3zM3 7l9 7 9-7" />
+                </svg></a><a class="ic" href="https://wa.me/16088093340" aria-label="WhatsApp +1 608 809 3340"
+                title="WhatsApp +1 608 809 3340" target="_blank" rel="noopener"><svg viewBox="0 0 24 24">
+                    <path d="M12 3a9 9 0 00-7.8 13.500L3 21l4.600-1.200A9 9 0 1012 3z" />
+                    <path d="M9 8c-1 3 4 8 7 7l.5-1.500-2.500-1-1 1c-1.500-.5-2.500-2-3-3l1-1-1-2z" />
+                </svg></a><br><a class="b" href="#about">More about me</a><a class="b" href="#work">Dive into the
+                work</a>
+        </div>
+    </header>
+    <main>
+        <section id="skills">
+            <h2>My Skills</h2>
+            <div class="grid">
+                <div class="glass sk">
+                    <h3>HTML5 games</h3>
+                    <p><b>Engines, languages &amp; tools</b></p>
+                    <p><b>Mobile &amp; desktop packaging</b></p>
+                    <p><b>Porting &amp; platform SDKs</b></p>
+                </div>
+                <div class="glass sk">
+                    <h3>Roblox development</h3>
+                    <p><b>My current stack, for leading a new project</b></p>
+                    <p><b>Used across studio projects</b></p>
+                </div>
+                <div class="glass sk">
+                    <h3>Unity, VR &amp; other engines</h3>
+                    <p><b>Unity &amp; XR</b></p>
+                    <p><b>Other engines</b></p>
+                </div>
+                <div class="glass sk">
+                    <h3>Tooling, automation, AI &amp; apps</h3>
+                    <p><b>Tooling, automation &amp; AI</b></p>
+                    <p><b>Web &amp; applications</b></p>
+                </div>
+            </div>
+            <p><h5>Also, across projects: </h5><span class="tag">Turn-based &amp; real-time multiplayer</span><span
+                    class="tag">Localization</span><span class="tag">Clean, scalable code &amp; team
+                    standards</span><span class="tag">Educational game design</span><span class="tag">3D modeling</span>
+            </p>
+        </section>
+        <section id="work">
+            <h2>Work</h2>
+            <div class="glass">
+                <div class="top">
+                    <h3>HTML5 Game Development</h3><span class="yr">2025–26</span>
+                </div>
+                <div class="grid">
+                    <button type="button" class="p" popovertarget="html5-game-porting"><span class="slot" data-file="html5-game-porting-1.png"><img src="images/html5-game-porting-1.png" alt=""></span><span class="nm">HTML5 game porting</span></button>
+                </div>
+            </div>
+            <div class="glass">
+                <div class="top">
+                    <h3>Roblox and VR</h3><span class="yr">2021–25</span>
+                </div>
+                <div class="grid">
+                    <button type="button" class="p" popovertarget="racing-tycoon"><span class="slot" data-file="racing-tycoon-1.jpg"><img src="images/racing-tycoon-1.jpg" alt=""></span><span class="nm">Racing Tycoon</span></button>
+                    <button type="button" class="p" popovertarget="hover-car-challenge-world"><span class="slot" data-file="hover-car-challenge-world-1.png"><img src="images/hover-car-challenge-world-1.jpg" alt=""></span><span class="nm">Hover-Car Challenge World</span></button>
+                    <button type="button" class="p" popovertarget="stickerbook-challenge"><span class="slot" data-file="stickerbook-challenge-1.png"><img src="images/stickerbook-challenge-1.png" alt=""></span><span class="nm">Stickerbook Challenge</span></button>
+                    <button type="button" class="p" popovertarget="playables-hub"><span class="slot" data-file="playables-hub-1.png"><img src="images/playables-hub-1.png" alt=""></span><span class="nm">Playables Hub</span></button>
+                </div>
+            </div>
+            <div class="glass">
+                <div class="top">
+                    <h3>Educational Games</h3><span class="yr">2015–22</span>
+                </div>
+                <div class="grid">
+                    <button type="button" class="p" popovertarget="figos-factory"><span class="slot" data-file="figos-factory-1.jpg"><img src="images/figos-factory-1.jpg" alt=""></span><span class="nm">Figo’s Factory</span></button>
+                    <button type="button" class="p" popovertarget="counting-factory"><span class="slot" data-file="counting-factory-1.jpg"><img src="images/counting-factory-1.jpg" alt=""></span><span class="nm">Counting Factory</span></button>
+                    <button type="button" class="p" popovertarget="fraction-diving"><span class="slot" data-file="fraction-diving-1.jpg"><img src="images/fraction-diving-1.jpg" alt=""></span><span class="nm">Fraction Diving</span></button>
+                    <button type="button" class="p" popovertarget="money-math"><span class="slot" data-file="money-math-1.jpg"><img src="images/money-math-1.jpg" alt=""></span><span class="nm">Money Math</span></button>
+                    <button type="button" class="p" popovertarget="happy-burger"><span class="slot" data-file="happy-burger-1.jpg"><img src="images/happy-burger-1.jpg" alt=""></span><span class="nm">Happy Burger</span></button>
+                    <button type="button" class="p" popovertarget="multiplicat"><span class="slot" data-file="multiplicat-1.jpg"><img src="images/multiplicat-1.jpg" alt=""></span><span class="nm">MultipliCat</span></button>
+                </div>
+            </div>
+            <div class="glass">
+                <div class="top">
+                    <h3>SomeThing Else</h3><span class="yr">2014–23</span>
+                </div>
+                <div class="grid">
+                    <button type="button" class="p" popovertarget="chemica-fun"><span class="slot" data-file="chemica-fun-1.png"><img src="images/chemica-fun-1.png" alt=""></span><span class="nm">Chemica Fun</span></button>
+                    <button type="button" class="p" popovertarget="family-puzzles"><span class="slot" data-file="family-puzzles-1.webp"><img src="images/family-puzzles-1.webp" alt=""></span><span class="nm">Family Puzzles</span></button>
+                </div>
+            </div>
+        </section>
+        <section id="about">
+            <h2>More about me</h2>
+            <div class="glass about">
+                <figure role="img" aria-label="Photo of Meraluna Rojo"><span class="slot ph" data-file="me9.png"><img src="images/me9.png" alt=""></span></figure>
+                <div>
+                    <p>I’m Meraluna Rojo, a game developer with over a decade of shipped games across HTML5, Roblox,
+                        mobile and VR. I’ve built and led HTML5 titles from first prototype to release, including
+                        educational games played by millions of children in 20+ languages, using JavaScript, TypeScript,
+                        Phaser and PixiJS. In studio teams I’ve engineered branded Roblox experiences in Luau and
+                        original VR games for Meta Horizon Worlds. I also write custom software for scientific research,
+                        work with 3D modeling and asset pipelines, and I’m growing into Unity XR (C#, URP), exploring
+                        new kinds of VR interaction such as hand tracking and gesture recognition.</p>
+                    <p><a class="b" href="#top">Back to the surface</a></p>
+                    <h3>Contact</h3><a class="ic" href="mailto:callmeMeraluna@gmail.com"
+                        aria-label="Email callmeMeraluna@gmail.com" title="Email callmeMeraluna@gmail.com"
+                        target="_blank" rel="noopener"><svg viewBox="0 0 24 24">
+                            <path d="M3 6h18v12H3zM3 7l9 7 9-7" />
+                        </svg></a><a class="ic" href="https://wa.me/16088093340" aria-label="WhatsApp +1 608 809 3340"
+                        title="WhatsApp +1 608 809 3340" target="_blank" rel="noopener"><svg viewBox="0 0 24 24">
+                            <path d="M12 3a9 9 0 00-7.8 13.500L3 21l4.600-1.200A9 9 0 1012 3z" />
+                            <path d="M9 8c-1 3 4 8 7 7l.5-1.500-2.500-1-1 1c-1.500-.5-2.500-2-3-3l1-1-1-2z" />
+                        </svg></a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <div popover id="html5-game-porting" class="pop">
+        <h3>HTML5 game porting</h3>
+        <div class="shots">
+            <span class="slot big" data-file="html5-game-porting-1.png"><img src="images/html5-game-porting-1.png" alt=""></span>
+        </div>
+        <p>Ported existing HTML5 titles to new distribution platforms: platform SDK integration, bug fixing, feature changes and responsive display, from obfuscated single-file sources to modern PixiJS and TypeScript code bases, plus work on the shared platform wrapper.</p>
+        <p>The work was transforming games from the existing SOFTGAMES catalogue, originally designed for other channels, for each new platform. That meant getting to know every platform's SDK and rules, and working across a wide variety of code bases: from old, obfuscated single-file sources, where I fixed bugs, amended features and improved display responsiveness, to the modern code bases of the main in-house projects, built on the latest PixiJS with TypeScript build tooling. I also contributed to the shared platform wrapper the ports build on.</p>
+        <p><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">PixiJS</span><span class="tag">webpack</span><span class="tag">Babel transpilation</span><span class="tag">gulp build pipelines</span><span class="tag">TexturePacker &amp; sprite atlases</span><span class="tag">Skeletal animation</span><span class="tag">Node.js &amp; npm tooling</span><span class="tag">ESLint / Prettier code standards</span></p>
+        <button type="button" popovertarget="html5-game-porting" popovertargetaction="hide">Close</button>
+    </div>
+    <div popover id="racing-tycoon" class="pop">
+        <h3>Racing Tycoon</h3>
+        <div class="shots">
+            <span class="slot big" data-file="racing-tycoon-1.jpg"><img src="images/racing-tycoon-1.webp" alt=""></span>
+            <span class="slot big" data-file="racing-tycoon-2.jpg"><img src="images/racing-tycoon-2.webp" alt=""></span>
+            <span class="slot big" data-file="racing-tycoon-3.jpg"><img src="images/racing-tycoon-3.webp" alt=""></span>
+            <span class="slot big" data-file="racing-tycoon-4.jpg"><img src="images/racing-tycoon-4.webp" alt=""></span>
+            <span class="slot big" data-file="racing-tycoon-5.jpg"><img src="images/racing-tycoon-5.webp" alt=""></span>
+            <span class="slot big" data-file="racing-tycoon-6.jpg"><img src="images/racing-tycoon-6.webp" alt=""></span>
+        </div>
+        <p>Persistent Roblox tycoon. Implemented most of the UI, tycoon progression, management screens and rebirth; turned time trials into live server-wide races with bot backfill and placement rewards; built balancing and level tools.</p>
+        <p> Implemented most of the game's UI and many of its features: tycoon progression, the driver and team management screens (hiring, training, team cars and car ramps), rebirth and the car and garage interfaces. Turned time trials into live server-wide races where bots fill empty slots, wrote placement-based rewards, and split the code base into tycoon, Phoenix and shared places. Worked directly with the game designers, building them tools for balancing and level building, and with the UI designers, implementing the UI to their spec.</p>
+        <p><span class="tag">Luau</span><span class="tag">Roact / Rodux / Flipper UI</span></p>
+        <button type="button" popovertarget="racing-tycoon" popovertargetaction="hide">Close</button>
+    </div>
+    <div popover id="hover-car-challenge-world" class="pop">
+        <h3>Hover-Car Challenge World</h3>
+        <div class="shots">
+            <div class="shots">
+                <video src="images/nickverse-02.mp4"
+                    poster="images/hover-car-challenge-world-1.jpg"
+                    controls
+                    playsinline
+                    preload="metadata">
+                </video>
+            </div>
+            <div class="shots">
+                <video src="images/nickverse-03.mp4"
+                    controls
+                    playsinline
+                    preload="metadata">
+                </video>
+            </div>
+            <div class="shots">
+                <video src="images/nickverse-04.mp4"
+                    controls
+                    playsinline
+                    preload="metadata">
+                </video>
+            </div>
+            <div class="shots">
+                <video src="images/nickverse-05.mp4"
+                    controls
+                    playsinline
+                    preload="metadata">
+                </video>
+            </div> 
+        </div>
+        <p>Maintained the experience, fixed bugs, added Xbox controller support and built the hover-car challenge and its UI.</p>
+        <p><span class="tag">Luau</span><span class="tag">Rojo file-system workflow</span><span class="tag">Wally package management</span><span class="tag">Selene &amp; StyLua</span><span class="tag">Toolchain managers</span><span class="tag">CI/CD: Bitbucket Pipelines &amp; GitHub Actions</span><span class="tag">Knit service framework</span><span class="tag">Roact / Rodux / Flipper UI</span></p>
+        <button type="button" popovertarget="hover-car-challenge-world" popovertargetaction="hide">Close</button>
+    </div>
+    <div popover id="stickerbook-challenge" class="pop">
+        <h3>Stickerbook Challenge</h3>
+        <div class="shots">
+            <span class="slot big" data-file="stickerbook-challenge-1.png"><img src="images/stickerbook-challenge-1.png" alt=""></span>
+        </div>
+        <p>Manchester City's Stickerbook Challenge on Roblox, with free UGC prizes.</p>
+        <p>Set up the project and built sticker collecting, the challenge interface, spin-to-win and free UGC screens.</p>
+        <p><span class="tag">Luau</span><span class="tag">Rojo file-system workflow</span><span class="tag">Wally package management</span><span class="tag">Selene &amp; StyLua</span><span class="tag">Toolchain managers</span><span class="tag">CI/CD: Bitbucket Pipelines &amp; GitHub Actions</span><span class="tag">Knit service framework</span><span class="tag">Roact / Rodux / Flipper UI</span><span class="tag">Lune scripting &amp; luau-lsp type checking</span><span class="tag">GameAnalytics SDK &amp; event tracking</span><span class="tag">Shared studio libraries</span></p>
+        <button type="button" popovertarget="stickerbook-challenge" popovertargetaction="hide">Close</button>
+    </div>
+    <div popover id="playables-hub" class="pop">
+        <h3>Playables Hub</h3>
+        <div class="shots">
+            <span class="slot big" data-file="playables-hub-1.png"><img src="images/playables-hub-1.png" alt=""></span>
+        </div>
+        <p>Main developer: one code base publishing 13+ and under-13 places through CI pipelines, with portals, pet upgrades, UGC and QR-code rewards and daily streaks.</p>
+        <p><span class="tag">Luau</span><span class="tag">Rojo file-system workflow</span><span class="tag">Wally package management</span><span class="tag">Selene &amp; StyLua</span><span class="tag">Toolchain managers</span><span class="tag">CI/CD: Bitbucket Pipelines &amp; GitHub Actions</span><span class="tag">Knit service framework</span><span class="tag">Roact / Rodux / Flipper UI</span><span class="tag">GameAnalytics SDK &amp; event tracking</span><span class="tag">Shared studio libraries</span></p>
+        <button type="button" popovertarget="playables-hub" popovertargetaction="hide">Close</button>
+    </div>
+    <div popover id="figos-factory" class="pop">
+        <h3>Figo’s Factory</h3>
+        <div class="shots">
+            <!-- <span class="slot big" data-file="figos-factory-1.jpg"><img src="images/figos-factory-1.jpg" alt=""></span>
+            <span class="slot big" data-file="figos-factory-2.jpg"><img src="images/figos-factory-2.jpg" alt=""></span>
+            <span class="slot big" data-file="figos-factory-3.jpg"><img src="images/figos-factory-3.jpg" alt=""></span> -->
+              <div class="shots">
+                <video src="images/p-factory-01.mp4"
+                    controls
+                    playsinline
+                    preload="metadata">
+                </video>
+            </div>
+        </div>
+        <p>A times tables game.</p>
+        <p><span class="tag">JavaScript</span><span class="tag">Phaser</span><span class="tag">webpack</span><span class="tag">Babel transpilation</span><span class="tag">TexturePacker &amp; sprite atlases</span><span class="tag">Skeletal animation</span><span class="tag">GSAP animation</span><span class="tag">Node.js &amp; npm tooling</span></p>
+        <button type="button" popovertarget="figos-factory" popovertargetaction="hide">Close</button>
+    </div>
+    <div popover id="counting-factory" class="pop">
+        <h3>Counting Factory</h3>
+        <div class="shots">
+            <!-- <span class="slot big" data-file="counting-factory-1.jpg"><img src="images/counting-factory-1.jpg" alt=""></span>
+            <span class="slot big" data-file="counting-factory-2.jpg"><img src="images/counting-factory-2.jpg" alt=""></span>
+            <span class="slot big" data-file="counting-factory-3.jpg"><img src="images/counting-factory-3.jpg" alt=""></span> -->
+              <div class="shots">
+                <video src="images/p-countingfactory-01.mp4"
+                    controls
+                    playsinline
+                    preload="metadata">
+                </video>
+            </div>
+              <div class="shots">
+                <video src="images/p-countingfactory-02.mp4"
+                    controls
+                    playsinline
+                    preload="metadata">
+                </video>
+            </div>
+              <div class="shots">
+                <video src="images/p-countingfactory-03.mp4"
+                    controls
+                    playsinline
+                    preload="metadata">
+                </video>
+            </div>
+        </div>
+        <p>Counting and number sense.</p>
+        <p><span class="tag">JavaScript</span><span class="tag">Phaser</span><span class="tag">Skeletal animation</span><span class="tag">Custom platform wrappers &amp; SDK abstraction layers</span></p>
+        <button type="button" popovertarget="counting-factory" popovertargetaction="hide">Close</button>
+    </div>
+    <div popover id="fraction-diving" class="pop">
+        <h3>Fraction Diving</h3>
+        <div class="shots">
+            <!-- <span class="slot big" data-file="fraction-diving-1.jpg"><img src="images/fraction-diving-1.jpg" alt=""></span>
+            <span class="slot big" data-file="fraction-diving-2.jpg"><img src="images/fraction-diving-2.jpg" alt=""></span>
+            <span class="slot big" data-file="fraction-diving-3.jpg"><img src="images/fraction-diving-3.jpg" alt=""></span> -->
+              <div class="shots">
+                <video src="images/p-fdiving-01.mp4"
+                    controls
+                    playsinline
+                    preload="metadata">
+                </video>
+            </div>
+        </div>
+        <p>Learn fractions underwater.</p>
+        <p><span class="tag">JavaScript</span><span class="tag">Phaser</span><span class="tag">Skeletal animation</span><span class="tag">GSAP animation</span></p>
+        <button type="button" popovertarget="fraction-diving" popovertargetaction="hide">Close</button>
+    </div>
+    <div popover id="money-math" class="pop">
+        <h3>Money Math</h3>
+        <div class="shots">
+            <!-- <span class="slot big" data-file="money-math-1.jpg"><img src="images/money-math-1.jpg" alt=""></span> -->
+               <div class="shots">
+                <video src="images/p-toystore-01.mp4"
+                    controls
+                    playsinline
+                    preload="metadata">
+                </video>
+            </div>
+        </div>
+        <p>Money and shopping.</p>
+        <p><span class="tag">JavaScript</span><span class="tag">Phaser</span><span class="tag">Skeletal animation</span></p>
+        <button type="button" popovertarget="money-math" popovertargetaction="hide">Close</button>
+    </div>
+    <div popover id="happy-burger" class="pop">
+        <h3>Happy Burger</h3>
+        <div class="shots">
+            <!-- <span class="slot big" data-file="happy-burger-1.jpg"><img src="images/happy-burger-1.jpg" alt=""></span> -->
+               <div class="shots">
+                <video src="images/p-burger-01.mp4"
+                    controls
+                    playsinline
+                    preload="metadata">
+                </video>
+            </div>
+        </div>
+        <p>A multiplication game.</p>
+        <p><span class="tag">JavaScript</span><span class="tag">Phaser</span></p>
+        <button type="button" popovertarget="happy-burger" popovertargetaction="hide">Close</button>
+    </div>
+    <div popover id="multiplicat" class="pop">
+        <h3>MultipliCat</h3>
+        <div class="shots">
+            <!-- <span class="slot big" data-file="multiplicat-1.jpg"><img src="images/multiplicat-1.jpg" alt=""></span> -->
+               <div class="shots">
+                <video src="images/p-multiplicat-01.mp4"
+                    controls
+                    playsinline
+                    preload="metadata">
+                </video>
+            </div>
+        </div>
+        <p>A multiplication game.</p>
+        <p><span class="tag">JavaScript</span><span class="tag">Phaser</span></p>
+        <button type="button" popovertarget="multiplicat" popovertargetaction="hide">Close</button>
+    </div>
+    <div popover id="chemica-fun" class="pop">
+        <h3>Chemica Fun</h3>
+        <div class="shots">
+            <div class="shots">
+                <video src="images/p-chemica-01.mp4"
+                    controls
+                    playsinline
+                    preload="metadata">
+                </video>
+            </div>
+            <div class="shots">
+                <video src="images/p-chemica-02.mp4"
+                    controls
+                    playsinline
+                    preload="metadata">
+                </video>
+            </div>
+        </div>
+        <p>An educational chemistry website made for the Legends of Learning competition: chapters on chemistry basics and chemical reactions, each with a tutorial, a simulation game and a quiz.</p>
+        <p><span class="tag">JavaScript</span><span class="tag">Phaser</span></p>
+        <button type="button" popovertarget="chemica-fun" popovertargetaction="hide">Close</button>
+    </div>
+    <div popover id="family-puzzles" class="pop">
+        <h3>Family Puzzles</h3>
+        <div class="shots">
+            <div class="shots">
+                <video src="images/p-kidstoriz-02.mp4"
+                    controls
+                    playsinline
+                    preload="metadata">
+                </video>
+            </div>
+            <div class="shots">
+                <video src="images/p-kidstoriz-03.mp4"
+                    controls
+                    playsinline
+                    preload="metadata">
+                </video>
+            </div>
+        </div>
+        <p>Three HTML5 educational games for Kid Storiz, a children's learning app: counting (Let's Count), tracing Arabic letters (Learning Alphabet) and jigsaw puzzles (Family Puzzles).</p>
+        <p><span class="tag">JavaScript</span><span class="tag">Phaser</span><span class="tag">Skeletal animation</span><span class="tag">Apache Cordova</span></p>
+        <button type="button" popovertarget="family-puzzles" popovertargetaction="hide">Close</button>
+    </div>
+    <div popover id="grammar-island" class="pop">
+        <h3>Grammar Island</h3>
+        <div class="shots">
+            <span class="slot big" data-file="grammar-island-1.jpg"><img src="images/grammar-island-1.jpg" alt=""></span>
+        </div>
+        <p>Arabic educational mini-games for writing, speaking and grammar.</p>
+        <p><span class="tag">JavaScript</span><span class="tag">Phaser</span><span class="tag">Intel XDK / Crosswalk Android builds with AdMob</span><span class="tag">Android releases</span></p>
+        <button type="button" popovertarget="grammar-island" popovertargetaction="hide">Close</button>
+    </div>
+    <div popover id="akh-ascension" class="pop">
+        <h3>Akh Ascension</h3>
+        <div class="shots">
+            <span class="slot big" data-file="akh-ascension-1.jpg"><img src="images/akh-ascension-1.jpg" alt=""></span>
+            <span class="slot big" data-file="akh-ascension-2.jpg"><img src="images/akh-ascension-2.jpg" alt=""></span>
+            <span class="slot big" data-file="akh-ascension-3.jpg"><img src="images/akh-ascension-3.jpg" alt=""></span>
+        </div>
+        <p>Embodied VR educational game for a Master’s thesis on character embodiment.</p>
+        <p><span class="tag">VR on Meta Quest</span><span class="tag">Hand tracking &amp; gesture recognition</span><span class="tag">C#</span><span class="tag">URP rendering shaders &amp; Input System</span><span class="tag">3D modeling</span><span class="tag">3D asset pipelines</span><span class="tag">JavaScript</span><span class="tag">Bespoke Claude Code skills and agents</span><span class="tag">Automated pipelines driven by AI agents</span><span class="tag">Unity AI</span><span class="tag">Python</span></p>
+        <button type="button" popovertarget="akh-ascension" popovertargetaction="hide">Close</button>
+    </div>
+    <div popover id="vr-elves-palace" class="pop">
+        <h3>VR Elves / Palace</h3>
+        <div class="shots">
+            <span class="slot big" data-file="vr-elves-palace-1.jpg"><img src="images/vr-elves-palace-1.jpg" alt=""></span>
+            <span class="slot big" data-file="vr-elves-palace-2.jpg"><img src="images/vr-elves-palace-2.jpg" alt=""></span>
+            <span class="slot big" data-file="vr-elves-palace-3.jpg"><img src="images/vr-elves-palace-3.jpg" alt=""></span>
+        </div>
+        <p>Quest VR game in a palace: levitate clothes with a wand and interact with elves (Unity XR, hand tracking).</p>
+        <p><span class="tag">VR on Meta Quest</span><span class="tag">Hand tracking &amp; gesture recognition</span><span class="tag">AR</span><span class="tag">C#</span><span class="tag">URP rendering shaders &amp; Input System</span><span class="tag">Python</span></p>
+        <button type="button" popovertarget="vr-elves-palace" popovertargetaction="hide">Close</button>
+    </div>
+    
+</body>
+
+</html>
